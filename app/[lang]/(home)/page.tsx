@@ -48,7 +48,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       </section>
       <section className="explore-section" aria-labelledby="explore-title"><div className="section-heading"><h2 id="explore-title">{t.exploreTitle}</h2><Link href={href('/docs')}>{t.allDocs}<ArrowUpRight size={14} /></Link></div><div className="explore-grid">{explore.map(({icon: Icon, ...item}) => <Link href={item.href} className="explore-item" key={item.href}><Icon size={21} /><div><h3>{item.title}</h3><p>{item.description}</p></div><ArrowUpRight size={16} /></Link>)}</div></section>
       <aside className="developer-strip"><Code2 size={23} /><div><h2>{t.developerTitle}</h2><p>{t.developerDescription}</p></div><Link href={href('/docs/developers/architecture')}>{t.architecture}<ArrowRight size={16} /></Link></aside>
-      <footer className="home-footer"><span><bdi>NuggetVPN<span className="brand-dot">.</span></bdi> <span className="footer-muted">{t.madeBy}</span></span><div><a href="https://github.com/Rigby-Foundation/NuggetVPN">GitHub</a><a href="https://github.com/Rigby-Foundation/NuggetVPN/issues">{t.reportIssue}</a><span>{t.builtWith}</span></div></footer>
+      <footer className="home-footer"><span><bdi>Kage<span className="brand-dot">.</span></bdi> <span className="footer-muted">{t.madeBy}</span></span><div><a href="https://github.com/Rigby-Foundation/Kage">GitHub</a><a href="https://github.com/Rigby-Foundation/Kage/issues">{t.reportIssue}</a><span>{t.builtWith}</span></div></footer>
     </main>
   );
 }

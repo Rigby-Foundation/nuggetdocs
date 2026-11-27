@@ -1,13 +1,13 @@
 ---
 title: "架构"
-description: "用户界面、特权服务和嵌入式核心如何协同工作。"
+description: "了解界面、提权服务和内置 Xray 核心如何配合。"
 ---
 
 ## 一个二进制文件，两个桌面模式 [#one-binary-two-desktop-modes]
 
 ```text
-NuggetVPN                  GUI, running as the user
-NuggetVPN --core-service   Privileged tunnel service
+Kage                  GUI, running as the user
+Kage --core-service   Privileged tunnel service
 ```
 
 GUI 通过平台的授权流程启动自身的另一个副本：`osascript` 在 macOS 上，`pkexec` 在 Linux 上，或者 UAC 在 Windows 上。因此双方使用相同的应用版本。
@@ -16,7 +16,7 @@ GUI 通过平台的授权流程启动自身的另一个副本：`osascript` 在 
 React + Wails UI  ←→  Authenticated socket  ←→  Core service
     user                  JSON lines              admin
                                               TUN, DNS, routing
-                                              embedded engines
+                                              embedded Xray
 ```
 
 特权服务在进程内调用核心库。日志、连接状态、字节计数器和实时连接列表通过相同的套接字返回。退出 GUI 会关闭服务；服务也会监控 GUI 进程，以防崩溃导致服务仍持有路由表。
@@ -27,13 +27,9 @@ React + Wails UI  ←→  Authenticated socket  ←→  Core service
 
 通过文件传递令牌可以避免在 Linux 的世界可读命令行中发布它。显式认证也涵盖了 Unix 套接字 chmod 和 chown 不强制预期访问边界的平台。
 
-## 嵌入式引擎 [#embedded-engines]
+## 内置 Xray [#embedded-engines]
 
-内置的 TodayCore fork 通过 Go `replace` 指令保持 sing-box 的模块路径。官方 sing-box 和 sing-tun 在 `third_party/` 下有独立的模块路径，以便两个实现可以共存。
-
-mihomo 处理完整的 Clash 配置。Xray 在内置核心后端运行连接的服务端，它保留了 TUN、DNS 和路由。受保护的回环入口点直接传输 Xray 的传输，以避免自我路由。
-
-没有启动核心 HTTP 控制器。流量统计和连接检查在进程内读取，从导入的 Clash 配置中移除了控制器选项。
+Kage 生成原生 Xray 配置，用于创建隧道、DNS、路由和出站连接。Xray 在进程内运行。Kage 会清理导入的 Xray 配置，将代理监听限制在环回接口，并移除 API 监听器、日志文件路径和内嵌路由脚本。
 
 ## 源映射 [#source-map]
 
@@ -41,10 +37,10 @@ mihomo 处理完整的 Clash 配置。Xray 在内置核心后端运行连接的�
 | --- | --- |
 | `main.go` | 入口点、GUI/服务分发、窗口和系统托盘。 |
 | `internal/app/` | 向前端公开的服务。 |
-| `internal/core/` | 特权服务、IPC 客户端和进程内运行时。 |
-| `internal/sbconfig/` | 配置 sing-box 的个人资料和设置；路由编译。 |
-| `internal/cores/` | mihomo 和 Xray 配置翻译。 |
-| `internal/link/` | 分享链接、sing-box JSON 以及 Clash YAML 解析。 |
+| `internal/core/` | 提权服务和 IPC 客户端。 |
+| `internal/xrayconfig/` | 原生 Xray 配置和路由编译。 |
+| `internal/xrayruntime/` | 进程内 Xray 运行时。 |
+| `internal/link/` | 解析分享链接和配置。 |
 | `internal/remote/` | 订阅和可选的个人资料同步。 |
 | `internal/probe/` | 延迟和连接性检查。 |
 | `internal/stats/`, `internal/speedtest/` | 存储的测量数据和速度测试。 |
@@ -54,8 +50,6 @@ mihomo 处理完整的 Clash 配置。Xray 在内置核心后端运行连接的�
 | `frontend/` | React 应用、后端桥接和翻译。 |
 | `Taskfile.yml`, `build/` | 构建和打包任务。 |
 
-## Android 边界 [#android-boundary]
+## 移动端隧道 [#android-boundary]
 
-Android 的 VpnService 为隧道提供服务，而不是特权桌面进程。`internal/android` 将接口传递给 sing-box，将核心套接字保留在 VPN 外，并报告当前网络。一小型 Java 主机将 Go 共享库加载到 WebView 应用中。
-
-请参阅 [build ](/zh/docs/developers/building) 来运行项目，以及 [plugin security](/zh/docs/plugins/security) 以获取扩展边界。
+Android VPN 服务提供隧道描述符，Android 桥接层将其传给 Xray，并防止出站套接字再次进入 VPN。iOS 由 Packet Tunnel 网络扩展运行 Xray 并提供隧道。参见[构建说明](/zh/docs/developers/building)。

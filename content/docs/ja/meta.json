@@ -3,11 +3,11 @@
   "pages": [
     "index",
     "getting-started",
-    "---NuggetVPN の使い方---",
+    "---Kage の使い方---",
     "guides",
     "reference",
     "troubleshooting",
-    "---Nugget で開発---",
+    "---Kage で開発---",
     "plugins",
     "developers"
   ]

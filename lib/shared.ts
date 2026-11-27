@@ -1,7 +1,7 @@
 import { i18n } from './i18n';
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'NuggetVPN';
+export const appName = 'Kage';
 export const docsRoute = '/docs';
 export const docsContentRoute = '/llms.mdx/docs';
 

@@ -1,27 +1,25 @@
 ---
 title: "ファイルとフォルダー"
-description: "デスクトップ上でアプリデータ、ログ、ランタイム設定、コアデータを見つけます。"
+description: "デスクトップのプロファイル、設定、ログ、実行時構成の場所。"
 ---
 
-NuggetVPN はユーザーデータにアプリケーション識別子 `org.rigbyfoundation.nuggetvpn` を使用します。場所はオペレーティングシステムによって異なります。
+Kage はユーザーデータにアプリケーション識別子 `org.rigbyfoundation.kage` を使用します。場所はオペレーティングシステムによって異なります。
 
 ## macOS [#macos]
 
 | データ | 場所 |
 | --- | --- |
-| プロファイルと設定 | `~/Library/Application Support/org.rigbyfoundation.nuggetvpn` |
-| ログ | `~/Library/Logs/org.rigbyfoundation.nuggetvpn` |
-| 生成されたコア構成 | `~/Library/Caches/org.rigbyfoundation.nuggetvpn/` |
-| 管理者専用コアデータ | `/Library/Application Support/NuggetVPN/cores` |
+| プロファイルと設定 | `~/Library/Application Support/org.rigbyfoundation.kage` |
+| ログ | `~/Library/Logs/org.rigbyfoundation.kage` |
+| 生成されたコア構成 | `~/Library/Caches/org.rigbyfoundation.kage/` |
 
 ## Linux [#linux]
 
 | データ | 場所 |
 | --- | --- |
-| プロファイルと設定 | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn` |
-| ログ | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn/logs` |
-| 生成されたコア構成 | `$XDG_CACHE_HOME/org.rigbyfoundation.nuggetvpn` |
-| 管理者専用コアデータ | `/var/lib/nuggetvpn/cores` |
+| プロファイルと設定 | `$XDG_DATA_HOME/org.rigbyfoundation.kage` |
+| ログ | `$XDG_DATA_HOME/org.rigbyfoundation.kage/logs` |
+| 生成されたコア構成 | `$XDG_CACHE_HOME/org.rigbyfoundation.kage` |
 
 XDG変数が未設定の場合、通常のユーザーのデフォルトはデータには`~/.local/share`、キャッシュには`~/.cache`です。
 
@@ -29,13 +27,16 @@ XDG変数が未設定の場合、通常のユーザーのデフォルトはデ�
 
 | データ | 場所 |
 | --- | --- |
-| プロファイルと設定 | `%APPDATA%\org.rigbyfoundation.nuggetvpn` |
-| ログ | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\logs` |
-| 生成されたコア構成 | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\runtime` |
-| 管理者専用コアデータ | `%ProgramData%\NuggetVPN\cores` |
+| プロファイルと設定 | `%APPDATA%\org.rigbyfoundation.kage` |
+| ログ | `%LOCALAPPDATA%\org.rigbyfoundation.kage\logs` |
+| 生成されたコア構成 | `%LOCALAPPDATA%\org.rigbyfoundation.kage\runtime` |
 
 ## データの移動または確認 [#moving-or-inspecting-data]
 
 個々のファイルを手動でコピーするよりも、[バックアップと復元](/ja/docs/guides/backups)を優先してください。生成されたコア構成には認証情報が含まれる場合があります。レビューせずにバグ報告とともに公開しないでください。
 
 ターミナルコマンドで使用される実行可能パスについては、[CLIリファレンス](/ja/docs/reference/cli#where-the-program-is)を参照してください。
+
+## 保存ファイル名 [#stored-filenames]
+
+データディレクトリには `profiles.json`、`settings.json`、ローカル履歴の `stats.json` が入ります。ログは `session.log` に記録されます。プロファイル暗号化を有効にすると、平文の実行時コピー `config.json` は削除されます。

@@ -5,9 +5,11 @@ description: "安装移动端版本并了解其与桌面版的不同之处。"
 
 ## Android [#android]
 
-从[Releases](https://github.com/Rigby-Foundation/NuggetVPN/releases)下载适用于您设备的APK。Android可能会要求您允许从用于打开APK的应用安装。
+发布版本提供 ARM64 和 x86-64 APK。
 
-1. 安装并打开NuggetVPN。
+从[Releases](https://github.com/Rigby-Foundation/Kage/releases)下载适用于您设备的APK。Android可能会要求您允许从用于打开APK的应用安装。
+
+1. 安装并打开Kage。
 2. 使用[快速开始](/zh/docs/getting-started/first-connection)添加订阅或服务器。
 3. 连接并批准Android的VPN权限提示。
 
@@ -15,20 +17,15 @@ Android的 **VpnService** 提供隧道。该应用在应用内运行核心，而
 
 ### 在Android上可用 [#available-on-android]
 
-- 内置核心和Xray。
-- 订阅和服务器导入，包括二维码扫描。
-- 路由、主题、字体以及来自插件的路由内容。
-- Material You墙纸颜色适用于 **跟随系统主题** 主题，在Android12及更高版本上使用。
+Kage 在 Android VPN 服务内运行 Xray，支持相机扫码、应用路由、内容插件和 Android 12 及以上的 Material You 配色。从**更多 → 分析**查看流量历史。
 
 ### 桌面功能在 Android 上不可用 [#desktop-features-not-available-on-android]
 
-官方 sing-box 和 mihomo 不可用。Wi-Fi 规则、开机启动、全局快捷键、系统托盘、命令行以及应用内更新也不可用。请安装较新的 APK 进行更新。
-
-插件页面无法在 Android 上运行。WebView 的原生桥无法与这些框架隔离，因此仅启用内容贡献。
+安装较新的 APK 即可更新。Android 插件支持主题、字体和路由方案等内容。托盘和命令行是桌面端功能。
 
 ## iOS [#ios]
 
-NuggetVPN 不通过 App Store 分发。发布版本提供一个以 `-ios-unsigned.ipa` 结尾的未签名资源，适用于 iOS 15 及更新版本。
+Kage 不通过 App Store 分发。发布版本提供一个以 `-ios-unsigned.ipa` 结尾的未签名资源，适用于 iOS 15 及更新版本。
 
 <Callout type="warn" title="需要 VPN 权限">
 使用签名应用或支持的安装方法（例如 TrollStore）用您自己的证书对 IPA 进行签名。签名证书必须允许 Network Extensions 和数据包隧道。免费的 Apple ID 证书不提供这些功能：应用可以安装，但无法连接。
@@ -38,4 +35,4 @@ NuggetVPN 不通过 App Store 分发。发布版本提供一个以 `-ios-unsigne
 
 ## 移动您的配置 [#moving-your-configuration]
 
-提供商订阅可以在每台设备上导入。将其 URL 视为凭证。有关备份和还原行为，请参见 [backups](/zh/docs/guides/backups)。
+卸载 NuggetVPN 前，请导出备份并在 Kage 中恢复。参见[备份与恢复](/zh/docs/guides/backups)。

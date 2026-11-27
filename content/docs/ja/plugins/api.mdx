@@ -135,3 +135,9 @@ SDK は `postMessage` をラップします。独自の SDK を書く場合を�
 - **アプリからページへ:**
   - `{ nugget: 1, id, result }` または `{ nugget: 1, id, error }`: 応答;
   - `{ nugget: 1, event, data }`: イベント.
+
+## ネイティブとハイブリッドのプラグイン [#native-backend-api]
+
+ハイブリッドページは `nugget.call("backend.call", { method, params })` で自身のバックエンドを呼び、`nugget.on("backend.event", handler)` でイベントを受け取ります。ネイティブプロセスは stdin と stdout で改行区切りの JSON を使います。
+
+[ネイティブバックエンドのリファレンス](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

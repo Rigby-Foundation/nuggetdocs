@@ -135,3 +135,9 @@ SDK оборачивает `postMessage`. Вам это не нужно, есл�
 - **Приложение к странице:**
   - `{ nugget: 1, id, result }` или `{ nugget: 1, id, error }`: ответ;
   - `{ nugget: 1, event, data }`: событие.
+
+## Нативные и гибридные плагины [#native-backend-api]
+
+Гибридная страница вызывает свой бэкенд через `nugget.call("backend.call", { method, params })` и слушает события через `nugget.on("backend.event", handler)`. Нативный процесс передаёт JSON по строкам через stdin и stdout.
+
+[Справочник нативного бэкенда](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

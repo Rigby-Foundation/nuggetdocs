@@ -135,3 +135,9 @@ SDK `postMessage` را پوشش می‌دهد. شما به این نیاز ند�
 - **برنامه به صفحه:**
   - `{ nugget: 1, id, result }` یا `{ nugget: 1, id, error }`: یک پاسخ؛
   - `{ nugget: 1, event, data }`: یک رویداد.
+
+## افزونه‌های بومی و ترکیبی [#native-backend-api]
+
+صفحهٔ ترکیبی با `nugget.call("backend.call", { method, params })` پشتیبان خود را فراخوانی می‌کند و با `nugget.on("backend.event", handler)` رویداد می‌گیرد. فرایند بومی از JSON خط‌به‌خط روی stdin و stdout استفاده می‌کند.
+
+[مرجع پشتیبان بومی](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

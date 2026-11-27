@@ -74,3 +74,13 @@ description: "Кожне поле у маніфесті, обмеження фа
 Файли подаються з типом, визначеним розширенням. Інше не подається:
 
 `.html`, `.js`, `.mjs`, `.css`, `.json`, `.svg`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.ttf`, `.otf`, `.woff`, `.woff2`, `.txt`
+
+## Нативні й гібридні плагіни [#native-backend]
+
+Додайте необов’язковий бекенд у маніфест формату 1. Ключ кожної платформи вказує виконуваний файл у пакунку. Для гібридного плагіна додайте сторінку.
+
+```json
+{ "backend": { "api": 1, "executables": { "darwin/arm64": "bin/backend" } } }
+```
+
+[Довідник нативного бекенда](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

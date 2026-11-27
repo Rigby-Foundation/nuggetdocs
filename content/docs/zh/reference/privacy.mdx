@@ -3,17 +3,13 @@ title: "隐私与本地控制"
 description: "了解本地运行的内容、插件可以访问的内容以及记录的内容。"
 ---
 
-## 应用程序及其核心 [#the-app-and-its-cores]
+## 应用和 Xray [#the-app-and-its-cores]
 
-所有代理核心都已编译到应用程序中作为 Go 库。运行时不会获取或启动任何核心可执行文件。在桌面上，用户界面以您的账号运行，并启动同一二进制文件的特权副本以创建和管理隧道。
-
-核心服务使用每个会话的令牌对套接字连接进行身份验证。GUI 在受限文件中创建令牌，而提高权限的服务读取并删除该令牌。
+Kage 在应用内嵌入 Xray。桌面端界面以你的账号运行，并启动同一程序的提权副本来管理隧道。界面将每次会话的套接字令牌写入受限文件，提权服务读取后删除该文件。
 
 ## 没有核心 HTTP 控制器 [#no-core-http-controller]
 
-计数器和实时连接列表在进程内读取。核心不暴露 HTTP 控制器。Clash 配置请求的控制器设置在 mihomo 运行之前被移除。
-
-桌面 CLI 为您的账户使用单独的已认证本地控制套接字。参见 [CLI 安全](/zh/docs/reference/cli#security)。
+Xray 计数器在进程内读取。Kage 会移除导入的 Xray 配置中的 API 监听器。桌面端命令行使用独立且需要认证的本地套接字。参见[命令行安全](/zh/docs/reference/cli#security)。
 
 ## 记录与诊断 [#records-and-diagnostics]
 
@@ -32,6 +28,8 @@ description: "了解本地运行的内容、插件可以访问的内容以及记
 
 ## 插件 [#plugins]
 
-插件在安装时请求权限。仅内容主题、字体和路由设置不运行代码。插件页面在沙箱中运行，并且只能调用允许的应用方法或联系声明的网络主机。
+内容插件提供主题、字体和路由方案。网页插件在沙箱中运行，调用应用时需检查权限，网络请求受允许列表约束。获准的原生后端以当前系统用户权限运行。参见[插件权限](/zh/docs/plugins/security)。
 
-插件服务器列表访问不包括带有凭证的共享链接。插件无法读取文件、设置或日志，无法执行本地代码，也无法在特权服务中运行。有关完整协议，请参见[插件权限](/zh/docs/plugins/security)。
+## 配置文件保护 [#profile-protection]
+
+参见[本地配置文件加密](/zh/docs/guides/profiles#encrypt-saved-profiles)和[加密配置文件同步](/zh/docs/guides/backups#profiles-across-devices)。两者分别设置密码。

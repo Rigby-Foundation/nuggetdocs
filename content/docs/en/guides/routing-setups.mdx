@@ -12,8 +12,8 @@ Use the setup controls in **Routing** to create, duplicate, rename, or delete a 
 On desktop, you can list or switch setups from the [command line](/en/docs/reference/cli):
 
 ```bash
-NuggetVPN setup
-NuggetVPN setup Work
+Kage setup
+Kage setup Work
 ```
 
 ## Start from a preset
@@ -24,9 +24,7 @@ Review the added rules and their order. In particular, **Torrents direct** and *
 
 ## Geo data and remote lists
 
-Service and country rules can use custom GeoSite and GeoIP data. Manage the files through the routing geo-data controls. Category suggestions depend on the data you have loaded.
-
-Remote rule lists may be downloaded when you connect and refreshed by the core. The editor shows their status and provides **Update lists now**. Make sure the chosen core supports the format: mihomo skips sing-box `.srs` and `.json` lists and uses its own geo data.
+Use the routing geo-data controls to manage GeoIP and GeoSite files. Remote rule lists can be plain text or supported JSON. Compiled `.srs` and `.mrs` lists are unsupported. Kage downloads lists when needed and offers **Update lists now**. An unsupported or unavailable list can prevent its routing setup from connecting.
 
 ## Share a .vflow file
 

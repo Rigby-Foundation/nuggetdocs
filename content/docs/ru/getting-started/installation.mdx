@@ -1,20 +1,20 @@
 ---
-title: "Установка NuggetVPN"
+title: "Установка Kage"
 description: "Выберите установщик для настольного компьютера, скачайте релиз и запустите приложение."
 ---
 
-Скачивайте сборки с [официальных GitHubрелизов](https://github.com/Rigby-Foundation/NuggetVPN/releases). Используйте пакет для вашей операционной системы и процессора.
+Скачивайте сборки с [официальных GitHubрелизов](https://github.com/Rigby-Foundation/Kage/releases). Используйте пакет для вашей операционной системы и процессора.
 
 ## Установка на настольный компьютер [#desktop-installation]
 
 <Tabs items={['Windows', 'macOS', 'Linux']}>
 <Tab value="Windows">
-Скачайте установщик NSIS из Releases и запустите его. Windows использует WebView2 для отображения приложения.
+Выберите установщик NSIS для x64 (AMD64) или ARM64 в зависимости от устройства Windows. Приложение использует WebView2.
 
 Для автоматической установки выполните это в PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/Rigby-Foundation/Kage/main/scripts/install.ps1 | iex
 ```
 
 Скрипт скачивает последнюю версию, проверяет SHA-256 хеш, опубликованный GitHub, устанавливает её и запускает приложение. Запуск снова обновляет установку.
@@ -22,12 +22,12 @@ irm https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scripts/in
 Для безнадзорной установки используйте релиз с расширением `-silent-installer.exe` или передайте `/S` обычному установщику.
 </Tab>
 <Tab value="macOS">
-Скачайте `.dmg` из Releases и переместите **NuggetVPN** в **Приложения** . Выберите Apple silicon или Intel для вашего Mac, или универсальную сборку, если она предоставлена.
+Скачайте универсальный DMG для Mac с Apple silicon или Intel. Откройте его и перетащите Kage в папку «Программы».
 
 Вы также можете использовать скрипт установщика:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/Kage/main/scripts/install.sh | sh
 ```
 
 Скрипт скачивает и проверяет релиз перед установкой и запуском. Повторный запуск обновляет приложение.
@@ -35,12 +35,14 @@ curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scr
 Если macOS сообщает, что приложение повреждено, смотрите [Устранение неполадок Gatekeeper](/ru/docs/troubleshooting#macos-says-the-app-is-damaged).
 </Tab>
 <Tab value="Linux">
+Пакеты релиза рассчитаны на x86-64. Для DNS через туннель Linux нужны systemd-resolved и `resolvectl`.
+
 Выберите `.deb`, `.rpm` или `.AppImage` из Releases. Приложение требует GTK 4 и WebKitGTK 6 во время выполнения, а также `pkexec` polkit для повышения прав на рабочем столе.
 
 Скрипт установщика выбирает `.deb` или `.rpm`, если доступны apt, dnf или zypper, и AppImage в противном случае:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/Kage/main/scripts/install.sh | sh
 ```
 
 Он проверяет дайджест версии, устанавливает приложение и запускает его. Повторный запуск обновляет вашу установку.
@@ -48,12 +50,14 @@ curl -fsSL https://raw.githubusercontent.com/Rigby-Foundation/NuggetVPN/main/scr
 Для вручную загруженного AppImage сделайте его исполняемым перед открытием:
 
 ```bash
-chmod +x ./NuggetVPN*.AppImage
+chmod +x ./Kage*.AppImage
 ```
 </Tab>
 </Tabs>
 
 ## Первый запуск [#first-launch]
+
+При новой установке Kage предложит выбрать язык, тему, проверку публичного IP, локальную аналитику и журнал. Затем можно импортировать подключение, восстановить резервную копию или завершить настройку позже.
 
 Откройте приложение от имени обычного пользователя. На настольных компьютерах первое подключение в каждой сессии приложения требует доступа администратора для создания сетевого интерфейса TUN. Графический интерфейс продолжает работать от имени вашего пользователя; туннель работает в отдельной привилегированной службе.
 
@@ -64,3 +68,7 @@ chmod +x ./NuggetVPN*.AppImage
 Сборки для настольных ПК могут проверять наличие обновлений и устанавливать их внутри приложения. Вы также можете повторно запустить скрипт установки или вручную установить более новую версию. Сохраните [резервную копию](/ru/docs/guides/backups) перед переносом установки на другой компьютер.
 
 Для Android APK и неподписанного iOS IPA следуйте [руководству для мобильных устройств](/ru/docs/getting-started/mobile).
+
+## Обновление с NuggetVPN [#upgrade-from-nuggetvpn]
+
+На компьютере Kage при первом запуске переносит данные NuggetVPN, если новая папка пуста. На Android и iOS экспортируйте резервную копию до удаления NuggetVPN и восстановите её в Kage. У приложения с новым идентификатором отдельное хранилище.

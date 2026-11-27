@@ -7,9 +7,9 @@ icon: "Terminal"
 Сам додаток також працює як команда: він управляє копією, що працює, з терміналу, скрипта або гарячої клавіші.
 
 ```
-NuggetVPN status
-NuggetVPN connect Tokyo
-NuggetVPN disconnect
+Kage status
+Kage connect Tokyo
+Kage disconnect
 ```
 
 Додаток має бути запущений (може бути згорнутий у трей). Якщо додаток не запущено, команди повідомляють про це і виходять з кодом 2.
@@ -29,7 +29,7 @@ NuggetVPN disconnect
 Додайте `--json` до будь-якої команди, щоб отримати JSON замість тексту, для скриптів:
 
 ```
-$ NuggetVPN status --json
+$ Kage status --json
 {"status":"connected","profile_id":"p-de","profile":"Frankfurt 1","since":1790000000000}
 ```
 
@@ -45,22 +45,22 @@ $ NuggetVPN status --json
 
 | Система | |
 | --- | --- |
-| Windows | `C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe`, або там, куди ви його встановили |
-| macOS | `/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN` |
-| Linux | `/usr/bin/NuggetVPN` з .deb або .rpm, або сам AppImage |
+| Windows | `C:\Program Files\Rigby Foundation\Kage\Kage.exe`, або там, куди ви його встановили |
+| macOS | `/Applications/Kage.app/Contents/MacOS/Kage` |
+| Linux | `/usr/bin/Kage` з .deb або .rpm, або сам AppImage |
 
 На macOS псевдонім полегшує задачу:
 
 ```bash
-alias nuggetvpn=/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN
+alias kage=/Applications/Kage.app/Contents/MacOS/Kage
 ```
 
 ### Windows [#windows]
 
-NuggetVPN — це віконна програма, а Windows не чекає, поки вони завершаться. У `cmd` запрошення повертається до введення ще до того, як з’явиться вивід. У PowerShell дамп виводу змушує його чекати:
+Kage — це віконна програма, а Windows не чекає, поки вони завершаться. У `cmd` запрошення повертається до введення ще до того, як з’явиться вивід. У PowerShell дамп виводу змушує його чекати:
 
 ```powershell
-& "C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe" status | Write-Output
+& "C:\Program Files\Rigby Foundation\Kage\Kage.exe" status | Write-Output
 ```
 
 Скрипти, що читають вивід або код виходу, або перенаправляють його, працюють як зазвичай.

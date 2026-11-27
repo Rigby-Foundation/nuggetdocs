@@ -1,27 +1,25 @@
 ---
 title: "Files and folders"
-description: "Find app data, logs, runtime configuration, and core data on desktop."
+description: "Find profiles, settings, logs, and runtime configuration on desktop."
 ---
 
-NuggetVPN uses the application identifier `org.rigbyfoundation.nuggetvpn` for its user data. Locations differ by operating system.
+Kage uses the application identifier `org.rigbyfoundation.kage` for its user data. Locations differ by operating system.
 
 ## macOS
 
 | Data | Location |
 | --- | --- |
-| Profiles and settings | `~/Library/Application Support/org.rigbyfoundation.nuggetvpn` |
-| Logs | `~/Library/Logs/org.rigbyfoundation.nuggetvpn` |
-| Generated core configuration | `~/Library/Caches/org.rigbyfoundation.nuggetvpn/` |
-| Administrator-only core data | `/Library/Application Support/NuggetVPN/cores` |
+| Profiles and settings | `~/Library/Application Support/org.rigbyfoundation.kage` |
+| Logs | `~/Library/Logs/org.rigbyfoundation.kage` |
+| Generated core configuration | `~/Library/Caches/org.rigbyfoundation.kage/` |
 
 ## Linux
 
 | Data | Location |
 | --- | --- |
-| Profiles and settings | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn` |
-| Logs | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn/logs` |
-| Generated core configuration | `$XDG_CACHE_HOME/org.rigbyfoundation.nuggetvpn` |
-| Administrator-only core data | `/var/lib/nuggetvpn/cores` |
+| Profiles and settings | `$XDG_DATA_HOME/org.rigbyfoundation.kage` |
+| Logs | `$XDG_DATA_HOME/org.rigbyfoundation.kage/logs` |
+| Generated core configuration | `$XDG_CACHE_HOME/org.rigbyfoundation.kage` |
 
 When XDG variables are unset, the usual user defaults are `~/.local/share` for data and `~/.cache` for cache.
 
@@ -29,13 +27,16 @@ When XDG variables are unset, the usual user defaults are `~/.local/share` for d
 
 | Data | Location |
 | --- | --- |
-| Profiles and settings | `%APPDATA%\org.rigbyfoundation.nuggetvpn` |
-| Logs | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\logs` |
-| Generated core configuration | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\runtime` |
-| Administrator-only core data | `%ProgramData%\NuggetVPN\cores` |
+| Profiles and settings | `%APPDATA%\org.rigbyfoundation.kage` |
+| Logs | `%LOCALAPPDATA%\org.rigbyfoundation.kage\logs` |
+| Generated core configuration | `%LOCALAPPDATA%\org.rigbyfoundation.kage\runtime` |
 
 ## Moving or inspecting data
 
 Prefer [backup and restore](/en/docs/guides/backups) over manually copying individual files. Generated core configuration can contain credentials; do not publish it with a bug report without reviewing it.
 
 For the executable path used by terminal commands, see the [CLI reference](/en/docs/reference/cli#where-the-program-is).
+
+## Stored filenames [#stored-filenames]
+
+The data directory contains `profiles.json`, `settings.json`, and local history in `stats.json`. Logs are written to `session.log`. If profile encryption is enabled, Kage removes the plaintext runtime mirror `config.json`.

@@ -1,13 +1,13 @@
 ---
 title: "Architecture"
-description: "How the user interface, privileged service, and embedded cores fit together."
+description: "How the user interface, privileged service, and embedded Xray core fit together."
 ---
 
 ## One binary, two desktop modes
 
 ```text
-NuggetVPN                  GUI, running as the user
-NuggetVPN --core-service   Privileged tunnel service
+Kage                  GUI, running as the user
+Kage --core-service   Privileged tunnel service
 ```
 
 The GUI starts another copy of itself through the platform’s authorisation flow: `osascript` on macOS, `pkexec` on Linux, or UAC on Windows. Both sides therefore use the same app version.
@@ -16,7 +16,7 @@ The GUI starts another copy of itself through the platform’s authorisation flo
 React + Wails UI  ←→  Authenticated socket  ←→  Core service
     user                  JSON lines              admin
                                               TUN, DNS, routing
-                                              embedded engines
+                                              embedded Xray
 ```
 
 The privileged service calls core libraries in-process. Logs, connection state, byte counters, and the live connection list return over the same socket. Quitting the GUI shuts the service down; the service also watches the GUI process so that a crash does not leave the service holding the routing table.
@@ -27,13 +27,9 @@ Every service connection must first present a 256-bit per-session token. The GUI
 
 Passing the token through a file avoids publishing it in a world-readable command line on Linux. Explicit authentication also covers platforms where Unix socket chmod and chown do not enforce the expected access boundary.
 
-## Embedded engines
+## Embedded Xray [#embedded-engines]
 
-The built-in TodayCore fork keeps sing-box’s module path using a Go `replace` directive. Official sing-box and sing-tun are vendored under separate module paths in `third_party/` so that both implementations can coexist.
-
-mihomo handles complete Clash configurations. Xray runs the server side of the connection behind the built-in core, which retains TUN, DNS, and routing. A protected loopback entry point carries Xray’s transport directly out to avoid self-routing.
-
-No core HTTP controller is started. Traffic accounting and connection inspection are read in-process, and controller options from imported Clash configurations are removed.
+Kage generates native Xray configuration for tunnel creation, DNS, routing, and outbounds. Xray runs in process. Kage sanitizes supplied Xray configurations, keeping proxy listeners on loopback and stripping API listeners, file-log paths, and embedded routing scripts.
 
 ## Source map
 
@@ -41,10 +37,10 @@ No core HTTP controller is started. Traffic accounting and connection inspection
 | --- | --- |
 | `main.go` | Entry point, GUI/service dispatch, window, and tray. |
 | `internal/app/` | Services exposed to the frontend. |
-| `internal/core/` | Privileged service, IPC client, and in-process runtimes. |
-| `internal/sbconfig/` | Profile and settings to sing-box configuration; routing compilation. |
-| `internal/cores/` | mihomo and Xray configuration translation. |
-| `internal/link/` | Share link, sing-box JSON, and Clash YAML parsing. |
+| `internal/core/` | Privileged service and IPC client. |
+| `internal/xrayconfig/` | Native Xray configuration and routing compilation. |
+| `internal/xrayruntime/` | In-process Xray runtime. |
+| `internal/link/` | Share-link and configuration parsing. |
 | `internal/remote/` | Subscriptions and optional profile synchronisation. |
 | `internal/probe/` | Latency and connectivity checks. |
 | `internal/stats/`, `internal/speedtest/` | Stored measurements and speed tests. |
@@ -54,8 +50,6 @@ No core HTTP controller is started. Traffic accounting and connection inspection
 | `frontend/` | React app, backend bridge, and translations. |
 | `Taskfile.yml`, `build/` | Build and packaging tasks. |
 
-## Android boundary
+## Mobile tunnel [#android-boundary]
 
-Android’s VpnService supplies the tunnel rather than a privileged desktop process. `internal/android` passes the interface to sing-box, keeps core sockets outside the VPN, and reports the current network. A small Java host loads the Go shared library into the WebView app.
-
-See [building](/en/docs/developers/building) to run the project and [plugin security](/en/docs/plugins/security) for the extension boundary.
+Android’s VPN service supplies the tunnel descriptor. The Android bridge passes it to Xray and protects outbound sockets from looping back into the VPN. On iOS, the Packet Tunnel Network Extension hosts Xray and supplies the tunnel. See [build instructions](/en/docs/developers/building).

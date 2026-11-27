@@ -11,16 +11,14 @@ Keep your provider’s requirements in mind when changing the resolver. If a ser
 
 ## DNS for a rule
 
-Domain rules in **Routing** can choose their own DNS resolver. The rule’s DNS field accepts:
+A non-inverted domain rule can specify a resolver. The rule’s destination controls where the resulting connection goes.
 
-| Value | Resolver |
-| --- | --- |
-| `1.1.1.1` | A plain DNS server address. |
-| `tls://dns.example.com` | DNS over TLS. Replace the example hostname with your resolver. |
-| `https://dns.example.com/dns-query` | DNS over HTTPS. Use the resolver’s actual endpoint. |
-| `local` | Local name resolution. |
-
-This controls resolution for the matching domains. The rule’s destination separately determines how the resulting connection is routed.
+```text
+1.1.1.1
+udp://1.1.1.1:53
+tcp://1.1.1.1:53
+https://dns.example.com/dns-query
+```
 
 ## MTU
 
@@ -30,6 +28,4 @@ When diagnosing a problem, change one setting at a time and compare the same req
 
 ## TLS and obfuscation
 
-**Settings → TLS and obfuscation** includes TLS fragmentation, mixed SNI case, record padding, and SNI spoofing. These affect handshakes and should be chosen for a known server or network requirement.
-
-The app’s TLS fragmentation and SNI settings do not apply to mihomo or Xray. Use the built-in core or official sing-box for those controls. See [core compatibility](/en/docs/reference/cores).
+**Settings → TLS and obfuscation** offers TLS ClientHello fragmentation for TCP/RAW, mixed SNI case, and SNI override. Use the server name required by your provider.

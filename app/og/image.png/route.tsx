@@ -4,11 +4,11 @@ import { generateOGImage } from 'fumadocs-ui/og';
 
 export const revalidate = false;
 export async function GET() {
-  const logo = await readFile(join(process.cwd(), 'public/nugget.svg'));
+  const logo = await readFile(join(process.cwd(), 'public/kage.svg'));
   // Shared branding avoids remote font requests and the renderer's Persian
   // shaping limitation. Each page's social title and description stay localized.
   return generateOGImage({
-    title: 'NuggetVPN',
+    title: 'Kage',
     site: 'Rigby Foundation',
     primaryColor: '#f2b44e',
     primaryTextColor: '#24190a',

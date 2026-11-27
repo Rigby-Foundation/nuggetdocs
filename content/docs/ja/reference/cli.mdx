@@ -7,9 +7,9 @@ icon: "Terminal"
 アプリ自体のプログラムもコマンドとして機能します: ターミナル、スクリプト、またはキーボードショートカットから実行中のコピーを制御します。
 
 ```
-NuggetVPN status
-NuggetVPN connect Tokyo
-NuggetVPN disconnect
+Kage status
+Kage connect Tokyo
+Kage disconnect
 ```
 
 アプリは実行中でなければなりません（トレイに最小化可能）。アプリが実行されていない場合、コマンドはその旨を通知し、コード2で終了します。
@@ -29,7 +29,7 @@ NuggetVPN disconnect
 任意のコマンドに`--json`を追加すると、テキストの代わりにJSON形式で出力され、スクリプト用に使用できます:
 
 ```
-$ NuggetVPN status --json
+$ Kage status --json
 {"status":"connected","profile_id":"p-de","profile":"Frankfurt 1","since":1790000000000}
 ```
 
@@ -45,23 +45,23 @@ $ NuggetVPN status --json
 
 | システム | |
 | --- | --- |
-| Windows | `C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe`、またはインストールした場所 |
-| macOS | `/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN` |
-| Linux | .deb または .rpm からの `/usr/bin/NuggetVPN`、または AppImage 自体 |
+| Windows | `C:\Program Files\Rigby Foundation\Kage\Kage.exe`、またはインストールした場所 |
+| macOS | `/Applications/Kage.app/Contents/MacOS/Kage` |
+| Linux | .deb または .rpm からの `/usr/bin/Kage`、または AppImage 自体 |
 
 macOS では、エイリアスを使うと簡単です：
 
 ```bash
-alias nuggetvpn=/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN
+alias kage=/Applications/Kage.app/Contents/MacOS/Kage
 ```
 
 ### Windows [#windows]
 
-NuggetVPN はウィンドウプログラムであり、Windows はそれらの終了を待ちません。
+Kage はウィンドウプログラムであり、Windows はそれらの終了を待ちません。
 `cmd` では、出力が表示される前にプロンプトが戻ります。PowerShell では、出力をパイプすると待機します：
 
 ```powershell
-& "C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe" status | Write-Output
+& "C:\Program Files\Rigby Foundation\Kage\Kage.exe" status | Write-Output
 ```
 
 出力や終了コードを読むスクリプト、またはそれをリダイレクトするスクリプトは、通常通り動作します。

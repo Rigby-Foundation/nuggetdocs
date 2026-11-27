@@ -1,6 +1,6 @@
-# NuggetVPN documentation
+# Kage documentation
 
-A documentation website for the [NuggetVPN client](https://github.com/Rigby-Foundation/NuggetVPN), built with Next.js, Fumadocs UI, Fumadocs MDX, and local multilingual search.
+A documentation website for the [Kage client](https://github.com/Rigby-Foundation/Kage), built with Next.js, Fumadocs UI, Fumadocs MDX, and local multilingual search.
 
 ## Run locally
 
@@ -17,10 +17,9 @@ Open the local URL printed by Next.js (normally http://localhost:3000). The orig
 
 ```bash
 npm run build
-npm start
 ```
 
-Deploy as a standard Next.js app. Set `NEXT_PUBLIC_SITE_URL` to its public origin before building (see `.env.example`) so social preview URLs use the correct host. Search uses the `/api/search` route, so this configuration needs a Next.js server rather than a plain static file host. No external search account or API key is required. Fonts are bundled locally. Social previews use one shared brand image, with translated page titles and descriptions in metadata; this avoids remote font requests and the image renderer’s Persian shaping limitation.
+The build exports a static site to `out/`. The GitHub Pages workflow publishes that directory. Set `NEXT_PUBLIC_SITE_URL` to the public origin before building for absolute social preview URLs. Search uses the exported local index, and fonts are bundled. See `.env.example`.
 
 ## Edit documentation
 
@@ -28,7 +27,7 @@ Pages live in `content/docs/<language>/` as MDX. A page starts with `title` and 
 
 - `app/[lang]/(home)/page.tsx`: documentation landing page.
 - `app/[lang]/docs/`: Fumadocs reading layout and page routes.
-- `app/global.css`: Nugget palette, typography, and responsive styles.
+- `app/global.css`: docs palette, typography, and responsive styles.
 - `components/mdx.tsx`: shared MDX components.
 - `lib/source.ts`: content loader and Markdown output.
 - `app/api/search/route.ts`: local documentation search.
@@ -45,14 +44,14 @@ npm run build
 
 ## Content maintenance
 
-The first edition contains 30 pages per language (180 MDX pages in total), based on the adjacent NuggetVPN checkout inspected on 29 October 2026. User workflows were cross-checked against the README, English UI labels, and core-support code. The complete CLI and plugin references were adapted from the client's `docs/` folder, with links rewritten for this site.
+The handbook covers Kage 3.0.1 as implemented in the adjacent client checkout at `3cab6eb`. It contains 30 pages in each of six languages. The client README, release notes, settings labels, and implementation are the references for checking user workflows. The CLI and plugin guides also draw on the client’s `docs/` folder.
 
-When client behaviour changes, update the relevant guides. In particular, recheck platform support, signing requirements, core compatibility, build tools, settings labels, and subscription refresh behaviour. The original VPN client was not modified.
+Before updating the handbook for a new release, check platform support, signing requirements, Xray compatibility, build tools, settings labels, and subscription behaviour.
 
 
 ## Languages
 
-The site matches NuggetVPN’s current languages: English (`en`), Russian (`ru`), Ukrainian (`uk`), Simplified Chinese (`zh`, HTML tag `zh-CN`), Japanese (`ja`), and Persian (`fa`).
+The site matches Kage’s current languages: English (`en`), Russian (`ru`), Ukrainian (`uk`), Simplified Chinese (`zh`, HTML tag `zh-CN`), Japanese (`ja`), and Persian (`fa`).
 
 - URLs use the locale prefix, for example `/ru/docs` or `/fa/docs/guides/routing`.
 - Switching languages preserves the article path, query, and section. It loads the new document because each locale owns its HTML language, text direction, and theme initialization.

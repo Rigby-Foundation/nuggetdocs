@@ -21,6 +21,4 @@ Your device → First hop → Second hop → Selected exit → Destination
 
 ## 诊断链路 [#diagnose-a-chain]
 
-每个跳数必须可达并由所选核心支持。如果连接失败，首先单独测试出口，然后一次添加一个中间跳数。
-
-更多的跳数会引入更多的连接和潜在的故障点。使用[速度测试和日志](/zh/docs/guides/monitoring)来比较行为，并检查[核心支持](/zh/docs/reference/cores)对每个涉及的协议。
+如果连接失败，请检查每一跳的[协议和传输方式](/zh/docs/reference/protocols)。先单独测试出口，再逐一添加中转节点。通过[日志](/zh/docs/guides/monitoring#logs)查找错误。

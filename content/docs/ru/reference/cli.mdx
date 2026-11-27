@@ -8,9 +8,9 @@ icon: "Terminal"
 запущена, из терминала, скрипта или клавиатурного ярлыка.
 
 ```
-NuggetVPN status
-NuggetVPN connect Tokyo
-NuggetVPN disconnect
+Kage status
+Kage connect Tokyo
+Kage disconnect
 ```
 
 Приложение должно быть запущено (оно может быть свернуто в трей). Если приложение
@@ -31,7 +31,7 @@ NuggetVPN disconnect
 Добавьте `--json` к любой команде, чтобы получить JSON вместо текста, для скриптов:
 
 ```
-$ NuggetVPN status --json
+$ Kage status --json
 {"status":"connected","profile_id":"p-de","profile":"Frankfurt 1","since":1790000000000}
 ```
 
@@ -47,22 +47,22 @@ $ NuggetVPN status --json
 
 | Система | |
 | --- | --- |
-| Windows | `C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe`, или где вы его установили |
-| macOS | `/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN` |
-| Linux | `/usr/bin/NuggetVPN` из .deb или .rpm, или сам AppImage |
+| Windows | `C:\Program Files\Rigby Foundation\Kage\Kage.exe`, или где вы его установили |
+| macOS | `/Applications/Kage.app/Contents/MacOS/Kage` |
+| Linux | `/usr/bin/Kage` из .deb или .rpm, или сам AppImage |
 
 На macOS псевдоним упрощает работу:
 
 ```bash
-alias nuggetvpn=/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN
+alias kage=/Applications/Kage.app/Contents/MacOS/Kage
 ```
 
 ### Windows [#windows]
 
-NuggetVPN — это оконная программа, а Windows не ждёт их завершения. В `cmd` приглашение возвращается до появления вывода. В PowerShell, перенаправление вывода заставляет его ждать:
+Kage — это оконная программа, а Windows не ждёт их завершения. В `cmd` приглашение возвращается до появления вывода. В PowerShell, перенаправление вывода заставляет его ждать:
 
 ```powershell
-& "C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe" status | Write-Output
+& "C:\Program Files\Rigby Foundation\Kage\Kage.exe" status | Write-Output
 ```
 
 Скрипты, которые читают вывод или код завершения, или перенаправляют его, работают как обычно.

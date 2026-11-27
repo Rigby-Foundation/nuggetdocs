@@ -1,27 +1,25 @@
 ---
 title: "Файли та теки"
-description: "Знайдіть дані додатка, журнали, конфігурацію під час виконання та дані ядра на робочому столі."
+description: "Де на комп’ютері зберігаються профілі, налаштування, журнали та робоча конфігурація."
 ---
 
-NuggetVPN використовує ідентифікатор додатка `org.rigbyfoundation.nuggetvpn` для своїх користувацьких даних. Місця розташування відрізняються залежно від операційної системи.
+Kage використовує ідентифікатор додатка `org.rigbyfoundation.kage` для своїх користувацьких даних. Місця розташування відрізняються залежно від операційної системи.
 
 ## macOS [#macos]
 
 | Дані | Розташування |
 | --- | --- |
-| Профілі та налаштування | `~/Library/Application Support/org.rigbyfoundation.nuggetvpn` |
-| Журнали | `~/Library/Logs/org.rigbyfoundation.nuggetvpn` |
-| Згенерована базова конфігурація | `~/Library/Caches/org.rigbyfoundation.nuggetvpn/` |
-| Дані ядра лише для адміністратора | `/Library/Application Support/NuggetVPN/cores` |
+| Профілі та налаштування | `~/Library/Application Support/org.rigbyfoundation.kage` |
+| Журнали | `~/Library/Logs/org.rigbyfoundation.kage` |
+| Згенерована базова конфігурація | `~/Library/Caches/org.rigbyfoundation.kage/` |
 
 ## Linux [#linux]
 
 | Дані | Розташування |
 | --- | --- |
-| Профілі та налаштування | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn` |
-| Журнали | `$XDG_DATA_HOME/org.rigbyfoundation.nuggetvpn/logs` |
-| Згенерована базова конфігурація | `$XDG_CACHE_HOME/org.rigbyfoundation.nuggetvpn` |
-| Дані ядра лише для адміністратора | `/var/lib/nuggetvpn/cores` |
+| Профілі та налаштування | `$XDG_DATA_HOME/org.rigbyfoundation.kage` |
+| Журнали | `$XDG_DATA_HOME/org.rigbyfoundation.kage/logs` |
+| Згенерована базова конфігурація | `$XDG_CACHE_HOME/org.rigbyfoundation.kage` |
 
 Коли змінні XDG не встановлені, типовими значеннями для користувача є `~/.local/share` для даних і `~/.cache` для кешу.
 
@@ -29,13 +27,16 @@ NuggetVPN використовує ідентифікатор додатка `or
 
 | Дані | Розташування |
 | --- | --- |
-| Профілі та налаштування | `%APPDATA%\org.rigbyfoundation.nuggetvpn` |
-| Журнали | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\logs` |
-| Згенерована базова конфігурація | `%LOCALAPPDATA%\org.rigbyfoundation.nuggetvpn\runtime` |
-| Дані ядра лише для адміністратора | `%ProgramData%\NuggetVPN\cores` |
+| Профілі та налаштування | `%APPDATA%\org.rigbyfoundation.kage` |
+| Журнали | `%LOCALAPPDATA%\org.rigbyfoundation.kage\logs` |
+| Згенерована базова конфігурація | `%LOCALAPPDATA%\org.rigbyfoundation.kage\runtime` |
 
 ## Переміщення або перевірка даних [#moving-or-inspecting-data]
 
 Віддавайте перевагу [резервному копіюванню та відновленню](/uk/docs/guides/backups) замість ручного копіювання окремих файлів. Згенерована базова конфігурація може містити облікові дані; не публікуйте її у звіті про помилку без попереднього перегляду.
 
 Для шляху виконуваного файлу, який використовується командами терміналу, див. [CLI reference](/uk/docs/reference/cli#where-the-program-is).
+
+## Назви файлів [#stored-filenames]
+
+У папці даних є `profiles.json`, `settings.json` і локальна історія `stats.json`. Журнал записується у `session.log`. Після ввімкнення шифрування профілів Kage видаляє відкритий робочий файл `config.json`.

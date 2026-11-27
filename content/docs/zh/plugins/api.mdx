@@ -135,3 +135,9 @@ SDK 包装了 `postMessage`。除非你正在编写自己的 SDK，否则不需�
 - **应用到页面:**
   - `{ nugget: 1, id, result }` 或 `{ nugget: 1, id, error }`：一个回答；
   - `{ nugget: 1, event, data }`：一个事件。
+
+## 原生和混合插件 [#native-backend-api]
+
+混合插件页面可用 `nugget.call("backend.call", { method, params })` 调用自己的后端，用 `nugget.on("backend.event", handler)` 监听事件。原生进程通过 stdin 和 stdout 传递逐行 JSON。
+
+[原生后端参考](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

@@ -6,14 +6,14 @@ export function baseOptions(lang: Language): BaseLayoutProps {
   const t = getMessages(lang);
   return {
     nav: {
-      title: <span className="brand"><img src="/nugget.svg" alt="" width="31" height="31" /><span>NuggetVPN<span className="brand-dot">.</span></span><span className="brand-docs">{t.docs}</span></span>,
+      title: <span className="brand"><img src="/kage.svg" alt="" width="31" height="31" /><span>Kage<span className="brand-dot">.</span></span><span className="brand-docs">{t.docs}</span></span>,
       url: localize(lang),
     },
     links: [
       { text: t.guides, url: localize(lang, '/docs'), active: 'nested-url' },
       { text: t.pluginSdk, url: localize(lang, '/docs/plugins'), active: 'nested-url' },
-      { text: t.download, url: 'https://github.com/Rigby-Foundation/NuggetVPN/releases', external: true },
+      { text: t.download, url: 'https://github.com/Rigby-Foundation/Kage/releases', external: true },
     ],
-    githubUrl: 'https://github.com/Rigby-Foundation/NuggetVPN',
+    githubUrl: 'https://github.com/Rigby-Foundation/Kage',
   };
 }

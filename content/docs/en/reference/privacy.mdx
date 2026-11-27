@@ -3,17 +3,13 @@ title: "Privacy and local control"
 description: "Understand what runs locally, what plugins can access, and what is recorded."
 ---
 
-## The app and its cores
+## The app and Xray [#the-app-and-its-cores]
 
-All proxy cores are compiled into the application as Go libraries. No core executable is fetched or launched at runtime. On desktop, the user interface runs as your account and starts a privileged copy of the same binary to create and manage the tunnel.
-
-The core service authenticates socket connections with a per-session token. The GUI creates the token in a restricted file, and the elevated service reads and deletes it.
+Kage embeds Xray in the application. On desktop, the interface runs as your account and starts a privileged copy of the same binary to create and manage the tunnel. The GUI writes a per-session socket token to a restricted file. The privileged service reads and deletes the file.
 
 ## No core HTTP controller
 
-Counters and live connection lists are read in-process. The cores do not expose an HTTP controller. Controller settings requested by a Clash configuration are removed before mihomo runs it.
-
-The desktop CLI uses a separate authenticated local control socket for your account. See [CLI security](/en/docs/reference/cli#security).
+Xray counters are read in process. Kage strips API listeners from supplied Xray configurations. The desktop command line uses a separate authenticated local socket. See [CLI security](/en/docs/reference/cli#security).
 
 ## Records and diagnostics
 
@@ -32,6 +28,8 @@ This page describes client behaviour; it does not establish a logging or privacy
 
 ## Plugins
 
-Plugins request permissions at installation. Content-only themes, fonts, and routing setups run no code. Plugin pages run in a sandbox and can only call permitted app methods or contact declared network hosts.
+Content plugins provide themes, fonts, and routing setups. Web plugin pages run in a sandbox, with permission checks for app calls and an allowlist for network requests. Approved native backends run with the user’s OS permissions. See [plugin permissions](/en/docs/plugins/security).
 
-Plugin server-list access does not include credential-bearing share links. Plugins cannot read files, settings, or logs, execute native code, or run in the privileged service. See [plugin permissions](/en/docs/plugins/security) for the full contract.
+## Profile protection [#profile-protection]
+
+See [local profile encryption](/en/docs/guides/profiles#encrypt-saved-profiles) and [encrypted profile sync](/en/docs/guides/backups#profiles-across-devices) for the two independent password settings.

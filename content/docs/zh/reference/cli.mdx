@@ -7,9 +7,9 @@ icon: "Terminal"
 应用程序自身的程序也可以作为命令使用：它可以从终端、脚本或键盘快捷键控制正在运行的副本。
 
 ```
-NuggetVPN status
-NuggetVPN connect Tokyo
-NuggetVPN disconnect
+Kage status
+Kage connect Tokyo
+Kage disconnect
 ```
 
 应用程序必须正在运行（可以最小化到托盘）。如果没有应用程序运行，命令会提示并以代码 2 退出。
@@ -29,7 +29,7 @@ NuggetVPN disconnect
 在任何命令后添加`--json`以获取JSON格式而不是文本，用于脚本：
 
 ```
-$ NuggetVPN status --json
+$ Kage status --json
 {"status":"connected","profile_id":"p-de","profile":"Frankfurt 1","since":1790000000000}
 ```
 
@@ -45,22 +45,22 @@ $ NuggetVPN status --json
 
 | 系统 | |
 | --- | --- |
-| Windows | `C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe`，或你安装它的地方 |
-| macOS | `/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN` |
-| Linux | 从 .deb 或 .rpm 安装的 `/usr/bin/NuggetVPN`，或 AppImage 本身 |
+| Windows | `C:\Program Files\Rigby Foundation\Kage\Kage.exe`，或你安装它的地方 |
+| macOS | `/Applications/Kage.app/Contents/MacOS/Kage` |
+| Linux | 从 .deb 或 .rpm 安装的 `/usr/bin/Kage`，或 AppImage 本身 |
 
 在 macOS 上，一个别名让它更简单：
 
 ```bash
-alias nuggetvpn=/Applications/NuggetVPN.app/Contents/MacOS/NuggetVPN
+alias kage=/Applications/Kage.app/Contents/MacOS/Kage
 ```
 
 ### Windows [#windows]
 
-NuggetVPN 是一个窗口程序，而 Windows 不会等待这些程序完成。在 `cmd` 中，提示符会在输出出现之前返回。在 PowerShell，通过管道输出使其等待：
+Kage 是一个窗口程序，而 Windows 不会等待这些程序完成。在 `cmd` 中，提示符会在输出出现之前返回。在 PowerShell，通过管道输出使其等待：
 
 ```powershell
-& "C:\Program Files\Rigby Foundation\NuggetVPN\NuggetVPN.exe" status | Write-Output
+& "C:\Program Files\Rigby Foundation\Kage\Kage.exe" status | Write-Output
 ```
 
 读取输出或退出代码的脚本，或重定向输出的脚本，照常工作。

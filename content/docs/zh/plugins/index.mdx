@@ -1,10 +1,10 @@
 ---
 title: "插件 SDK"
-description: "创建主题、字体、路由设置和沙盒页面。"
+description: "创建主题、字体、路由方案、沙箱页面和桌面后端。"
 ---
 
-<Callout title="Android 限制">
-插件页面无法在 Android 上运行。主题、字体和路由方案仍受支持。
+<Callout title="移动端支持">
+Android 支持插件提供的主题、字体和路由方案，插件页面在 Android 上禁用。原生后端需要 Windows、macOS 或 Linux。
 </Callout>
 
 一个插件是一个单独的 `.nuggetplugin` 文件：一个根目录下含有 `plugin.json` 的 zip 文件。它可以提供：
@@ -22,7 +22,7 @@ description: "创建主题、字体、路由设置和沙盒页面。"
 ## 快速开始 [#quick-start]
 
 最快捷的开始方法是例子中的
-[`examples/plugins/glance`](https://github.com/Rigby-Foundation/NuggetVPN/tree/main/examples/plugins/glance)。它有一个带连接按钮的状态卡、一个主题，以及一个阻止常见追踪器的路由设置：
+[`examples/plugins/glance`](https://github.com/Rigby-Foundation/Kage/tree/main/examples/plugins/glance)。它有一个带连接按钮的状态卡、一个主题，以及一个阻止常见追踪器的路由设置：
 
 ```
 glance/
@@ -69,3 +69,9 @@ go run ./cmd/nuggetplugin path/to/your-plugin
 - [API 参考](/zh/docs/plugins/api)：每个方法和事件。
 - [权限和沙盒](/zh/docs/plugins/security)：插件可以做和不能做的事情，以及原因。
 - [打包和发布](/zh/docs/plugins/publishing)：构建、版本和更新。
+
+## 原生和混合插件 [#native-and-hybrid-plugins]
+
+在 Windows、macOS 和 Linux 上，插件可以打包可执行后端。混合插件还包含在沙箱内运行的页面。Kage 会根据用户批准的校验和检查包内容，文件变更后会重新请求批准。原生可执行程序具有当前系统用户的权限。
+
+[原生后端参考](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

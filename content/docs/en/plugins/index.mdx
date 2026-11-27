@@ -1,10 +1,10 @@
 ---
 title: "Plugin SDK"
-description: "Create themes, fonts, routing setups, and sandboxed pages."
+description: "Create themes, fonts, routing setups, sandboxed pages, and desktop backends."
 ---
 
-<Callout title="Android limitation">
-Plugin pages do not run on Android. Themes, fonts, and routing setups are supported.
+<Callout title="Mobile support">
+Android supports themes, fonts, and routing setups from plugins. Plugin pages are disabled on Android. Native backends require Windows, macOS, or Linux.
 </Callout>
 
 A plugin is a single `.nuggetplugin` file: a zip with a `plugin.json` at its
@@ -26,7 +26,7 @@ installing.
 ## Quick start
 
 The quickest start is the example in
-[`examples/plugins/glance`](https://github.com/Rigby-Foundation/NuggetVPN/tree/main/examples/plugins/glance). It has a status
+[`examples/plugins/glance`](https://github.com/Rigby-Foundation/Kage/tree/main/examples/plugins/glance). It has a status
 card with a connect button, a theme, and a routing setup that blocks common
 trackers:
 
@@ -78,3 +78,9 @@ A minimal plugin that only adds a theme:
 - [Permissions and the sandbox](/en/docs/plugins/security): what a plugin can and can't
   do, and why.
 - [Packaging and publishing](/en/docs/plugins/publishing): building, versions and updates.
+
+## Native and hybrid plugins [#native-and-hybrid-plugins]
+
+On Windows, macOS, and Linux, a plugin may package an executable backend. A hybrid plugin adds a sandboxed page alongside that backend. Kage checks the package contents against the user-approved checksum and asks for approval if the files change. Native executables have the current user’s OS permissions.
+
+[Native backend reference](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

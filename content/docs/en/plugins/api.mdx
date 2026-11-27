@@ -139,3 +139,9 @@ own SDK:
 - **App to page:**
   - `{ nugget: 1, id, result }` or `{ nugget: 1, id, error }`: an answer;
   - `{ nugget: 1, event, data }`: an event.
+
+## Native and hybrid plugins [#native-backend-api]
+
+A hybrid page can call its own backend with `nugget.call("backend.call", { method, params })` and listen with `nugget.on("backend.event", handler)`. The native process uses newline-delimited JSON over stdin and stdout.
+
+[Native backend reference](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

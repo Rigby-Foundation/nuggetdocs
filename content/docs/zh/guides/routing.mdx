@@ -38,7 +38,7 @@ description: "选择哪些应用和网站使用 VPN，直接访问，或被阻�
 | **IP / 网段** | IP地址和CIDR块。 |
 | **域名模式** | 域名正则表达式。 |
 | **端口** | 单个端口或范围。 |
-| **流量协议** | 检测到的流量，例如 HTTP、DNS 或 TLS。 |
+| **流量协议** | 检测到的流量，例如 TLS, HTTP, QUIC, BitTorrent。 |
 | **传输层** | TCP 或 UDP。 |
 | **服务 / 国家** | GeoSite 或 GeoIP 的类别和规则集。 |
 | **规则列表** | 可从可下载列表中获取的网站或地址。 |
@@ -54,7 +54,7 @@ description: "选择哪些应用和网站使用 VPN，直接访问，或被阻�
 2. 将其置于可能也适用于该应用的更广泛规则之上。
 3. 将 **其他所有流量** 连接到 **通过 VPN** 。
 
-使用 **网络连接** 来检查哪个规则捕获了请求。规则触发指示器统计当前打开的匹配连接数。
+在已连接时，请先确认重载，再测试路由变更。
 
 ## 特定的服务器或DNS解析器 [#a-particular-server-or-dns-resolver]
 
@@ -62,8 +62,6 @@ description: "选择哪些应用和网站使用 VPN，直接访问，或被阻�
 
 域规则也可以选择自己的解析器。在分配之前，请参见 [DNS](/zh/docs/guides/dns)。
 
-## 内核兼容性 [#core-compatibility]
+## Xray 路由支持 [#core-compatibility]
 
-内置核心支持完整的路由编辑器。Xray 处理服务器流量，而内置核心保留路由功能。使用 mihomo 时，会跳过检测协议规则和 sing-box 格式的规则列表，并使用其自己的地理数据。请参阅 [核心差异](/zh/docs/reference/cores)。
-
-对于预设、GeoIP/GeoSite 数据、共享和计划，请继续使用 [路由设置](/zh/docs/guides/routing-setups)。
+Xray 可以匹配识别出的 TLS、HTTP、QUIC 和 BitTorrent 流量。未取反的域名规则可使用自定义 DNS 解析器。规则列表格式和计划请查看[路由方案](/zh/docs/guides/routing-setups)。

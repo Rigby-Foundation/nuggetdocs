@@ -3,9 +3,7 @@ title: "Permissions and sandbox"
 description: "The plugin permission model and isolation boundaries."
 ---
 
-A VPN client sees everything a computer sends, so plugins are built to be
-safe to install. They can add to the app, but never reach past what the user
-allowed.
+The browser sandbox applies to web plugin pages. Approved native backends run as separate processes with the current user’s OS permissions.
 
 ## Permissions
 
@@ -50,7 +48,7 @@ The page can only talk to the app by message. The app checks every call
 against the plugin's permissions, and checks again in Go for anything that
 changes something.
 
-## What plugins can never do
+## What the page sandbox restricts [#what-plugins-can-never-do]
 
 - Read server links, settings, logs or anything else on disk.
 - Change the core's configuration directly, or run native code.
@@ -69,3 +67,7 @@ changes something.
 - **After installing:** turning a plugin off stops its pages at once.
   Removing it deletes its files and storage, but rules it added stay in
   Routing, marked with its name.
+
+## Native and hybrid plugins [#native-backend-trust]
+
+Read the [native backend reference](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md) for checksum review, revocation, and backend lifecycle.

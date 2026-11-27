@@ -11,16 +11,14 @@ description: "当传输停滞时，配置名称解析并调整 MTU。"
 
 ## DNS 的规则 [#dns-for-a-rule]
 
-**路由** 中的域规则可以选择自己的 DNS 解析器。规则的 DNS 字段接受：
+未取反的域名规则可以指定解析器。规则的目标决定解析后的连接走向。
 
-| 值 | 解析器 |
-| --- | --- |
-| `1.1.1.1` | 一个普通的 DNS 服务器地址。 |
-| `tls://dns.example.com` | DNS 通过 TLS。将示例主机名替换为您的解析器。 |
-| `https://dns.example.com/dns-query` | DNS 通过 HTTPS。使用解析器的实际端点。 |
-| `local` | 本地名称解析。 |
-
-这控制匹配域的解析。规则的目的地单独决定结果连接的路由方式。
+```text
+1.1.1.1
+udp://1.1.1.1:53
+tcp://1.1.1.1:53
+https://dns.example.com/dns-query
+```
 
 ## MTU [#mtu]
 
@@ -30,6 +28,4 @@ description: "当传输停滞时，配置名称解析并调整 MTU。"
 
 ## TLS 和混淆 [#tls-and-obfuscation]
 
-**设置 → TLS 与混淆** 包括 TLS 分片、混合 SNI 大小写、记录填充和 SNI 欺骗。这些会影响握手，应根据已知的服务器或网络需求选择。
-
-应用的 TLS 分片和 SNI 设置不适用于 mihomo 或 Xray。请使用内置核心或官方 sing-box 进行这些控制。参见 [核心兼容性](/zh/docs/reference/cores)。
+**设置 → TLS 和混淆**提供 TCP/RAW 的 TLS ClientHello 分片、SNI 大小写混合和 SNI 覆盖。请使用提供商要求的服务器名称。

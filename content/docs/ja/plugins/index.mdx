@@ -1,10 +1,10 @@
 ---
 title: "プラグイン SDK"
-description: "テーマ、フォント、ルーティング設定、サンドボックス化されたページを作成します。"
+description: "テーマ、フォント、ルーティング設定、サンドボックスページ、デスクトップ用バックエンドを作成します。"
 ---
 
-<Callout title="Android の制限">
-Android ではプラグインページは動作しません。テーマ、フォント、ルーティング設定は利用できます。
+<Callout title="モバイルでの対応">
+Android では、プラグインのテーマ、フォント、ルーティング設定を使えます。プラグインのページは Android では無効です。ネイティブバックエンドには Windows、macOS、Linux のいずれかが必要です。
 </Callout>
 
 プラグインは単一の`.nuggetplugin`ファイルです：ルートに`plugin.json`を含むzipファイルです。次を提供できます：
@@ -21,7 +21,7 @@ Android ではプラグインページは動作しません。テーマ、フォ
 
 ## クイックスタート [#quick-start]
 
-最も速い開始方法は、[`examples/plugins/glance`](https://github.com/Rigby-Foundation/NuggetVPN/tree/main/examples/plugins/glance)の例です。ステータスカードには接続ボタン、テーマ、一般的なトラッカーをブロックするルーティング設定があります：
+最も速い開始方法は、[`examples/plugins/glance`](https://github.com/Rigby-Foundation/Kage/tree/main/examples/plugins/glance)の例です。ステータスカードには接続ボタン、テーマ、一般的なトラッカーをブロックするルーティング設定があります：
 
 ```
 glance/
@@ -68,3 +68,9 @@ go run ./cmd/nuggetplugin path/to/your-plugin
 - [API リファレンス](/ja/docs/plugins/api): すべてのメソッドとイベント。
 - [権限とサンドボックス](/ja/docs/plugins/security): プラグインができること、できないこと、そしてその理由。
 - [パッケージ化と公開](/ja/docs/plugins/publishing): ビルド、バージョン、アップデート。
+
+## ネイティブとハイブリッドのプラグイン [#native-and-hybrid-plugins]
+
+Windows、macOS、Linux では、プラグインに実行形式のバックエンドを同梱できます。ハイブリッドプラグインにはサンドボックスで動くページも含まれます。Kage はパッケージを承認済みのチェックサムと照合し、ファイルが変わった場合は再承認を求めます。ネイティブ実行ファイルは現在の OS ユーザーの権限で動きます。
+
+[ネイティブバックエンドのリファレンス](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

@@ -11,7 +11,7 @@ Your device → First hop → Second hop → Selected exit → Destination
 
 ## Build a chain
 
-1. Add the profiles you need under **Profiles & subscriptions**.
+1. Add the profiles you need under **Configs**.
 2. Select the profile that should be the final exit.
 3. Open **Settings → Proxy chain** and enable **Chain through other profiles**.
 4. Add the intermediate profiles in order. The first hop is closest to you; the last hop comes immediately before the exit.
@@ -21,6 +21,4 @@ Use the move-up and move-down controls to reorder hops. Remove a hop to leave it
 
 ## Diagnose a chain
 
-Every hop must be reachable and supported by the chosen core. If the connection fails, first test the exit on its own, then add one intermediate hop at a time.
-
-More hops introduce more connections and potential failure points. Use the [speed test and logs](/en/docs/guides/monitoring) to compare behaviour, and check [core support](/en/docs/reference/cores) for every protocol involved.
+If the connection fails, check each hop’s [protocol and transport](/en/docs/reference/protocols). Test the exit by itself, then add one intermediate hop at a time. Review [logs](/en/docs/guides/monitoring#logs) for errors.

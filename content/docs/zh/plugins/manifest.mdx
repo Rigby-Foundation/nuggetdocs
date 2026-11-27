@@ -75,3 +75,13 @@ description: "每个清单字段、文件约束和包限制。"
 
 `.html`、`.js`、`.mjs`、`.css`、`.json`、`.svg`、`.png`、`.jpg`、`.jpeg`、
 `.webp`、`.gif`、`.ttf`、`.otf`、`.woff`、`.woff2`、`.txt`
+
+## 原生和混合插件 [#native-backend]
+
+可在格式 1 的清单中添加可选后端。每个平台键指向包内的可执行文件。混合插件需包含页面。
+
+```json
+{ "backend": { "api": 1, "executables": { "darwin/arm64": "bin/backend" } } }
+```
+
+[原生后端参考](https://github.com/Rigby-Foundation/Kage/blob/main/docs/plugins/native.md)

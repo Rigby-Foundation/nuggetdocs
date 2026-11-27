@@ -27,6 +27,6 @@ After moving a backup to another computer, check platform-dependent settings suc
 
 ## Profiles across devices
 
-**Settings → Synchronisation** can keep profiles the same across devices signed in to the same sync server. It serves a different purpose from a full backup: use the backup controls to preserve the broader app configuration.
+In **Settings → Synchronisation**, sign in to or create an account on your NuggetSync server. Use the same separate sync encryption password on each device. Kage neither saves that password nor sends it to the server. **Upload profiles** creates an encrypted snapshot. **Download profiles** decrypts the latest snapshot before replacing local profiles. An incorrect password or invalid snapshot leaves local profiles intact. Settings and routing are transferred through a full backup.
 
 For sharing only routing, export a [`.vflow` setup](/en/docs/guides/routing-setups#share-a-vflow-file).

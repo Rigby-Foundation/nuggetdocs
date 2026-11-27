@@ -1,14 +1,14 @@
 ---
 title: "ソースからのビルド"
-description: "Wailsをセットアップし、組み込みコアをビルドし、クライアントをパッケージ化します。"
+description: "Wails を設定し、Xray を組み込んだ Kage をビルドしてパッケージ化します。"
 ---
 
-NuggetVPNはGo、Wails v3、およびReact 19を使用します。すべてのプロキシランタイムはGoライブラリとしてアプリにリンクされます。
+Kage は Go、Wails v3、React、組み込みの Xray を使用します。Xray のリビジョンは `go.mod` で固定されています。
 
 ## 前提条件 [#prerequisites]
 
-- Go 1.26以上。
-- フロントエンド用のBunまたはNode.js。
+- Go 1.27以上。
+- Bun.
 - Wails CLI v3.0.0。CLI、Goモジュール、および`@wailsio/runtime`を同期させてください。
 - 下記のプラットフォームビルドツール。
 
@@ -25,8 +25,8 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 ## クローンして実行 [#clone-and-run]
 
 ```bash
-git clone https://github.com/Rigby-Foundation/NuggetVPN.git
-cd NuggetVPN
+git clone https://github.com/Rigby-Foundation/Kage.git
+cd Kage
 make dev
 ```
 
@@ -45,29 +45,11 @@ cd frontend
 bun run build
 ```
 
-## ビルドタグが必要です [#build-tags-are-required]
-
-リポジトリのMakeおよびWailsタスクを使用します。`Taskfile.yml`は`SING_BOX_TAGS`を定義し、`buildtags.go`は不足している必要なタグをコンパイルエラーにします。
-
-| タグ | 機能 |
-| --- | --- |
-| `with_utls` | Reality. |
-| `with_quic` | Hysteria、Hysteria2、およびTUIC. |
-| `with_wireguard` | WireGuard. |
-| `with_clash_api` | 進行中のトラフィック会計中；HTTPコントローラーは開かれていません。 |
-| `with_gvisor` | 手動で構成を要求する場合のレガシーgVisorスタック。 |
-
-手動のGoビルドの場合、Makeからタグを取得してください：
-
-```bash
-go build -tags "$(make -s tags)" .
-```
-
 ## デスクトップパッケージ [#desktop-packages]
 
 | コマンド | 出力 |
 | --- | --- |
-| `make dmg` | `bin/NuggetVPN.dmg` |
+| `make dmg` | `bin/Kage.dmg` |
 | `make dmg-universal` | ユニバーサルarm64 + amd64 DMG。 |
 | `make linux-packages` | DEB、RPM、およびAppImageが`bin/`にあります。 |
 | `make package`がWindows上にあります | 実行可能ファイルとNSISインストーラー。 |
@@ -86,8 +68,12 @@ wails3 task android:run:device
 
 ## 変更の貢献について [#contributing-changes]
 
-フロントエンドの呼び出しは、エクスポートされたメソッド下の`internal/app/`に向けて`frontend/src/lib/backend.ts`を通過します。バックエンドメソッドを追加する際には、ブリッジコマンドテーブルにエントリを追加してください。`bridge_test.go`は両側が一致しているかを確認します。
+フロントエンドは `frontend/src/lib/backend.ts` 経由で `internal/app/` のサービスを呼び出します。構成生成と互換性テストは `internal/xrayconfig/` にあります。Kage は [MPL-2.0](https://github.com/Rigby-Foundation/Kage/blob/main/LICENSE) で公開されています。[コントリビューションガイド](https://github.com/Rigby-Foundation/Kage/blob/main/CONTRIBUTING.md)を参照してください。
 
-生成された設定に対する変更については、`internal/sbconfig/build_test.go`を拡張してください。これらのテストは設定を実際のコアオプションパーサーに通し、Realityアウトバウンドを構築します。変更されたプロトコルも実際のサーバーで確認してください。
+## iOS ビルド [#ios-builds]
 
-クライアントは[GPL-3.0](https://github.com/Rigby-Foundation/NuggetVPN/blob/main/LICENSE)の下でライセンスされています。リポジトリの[貢献ガイド](https://github.com/Rigby-Foundation/NuggetVPN/blob/main/CONTRIBUTING.md)を参照してください。
+Xcode をインストールした macOS で未署名の IPA を作成します。インストール前に Packet Tunnel の権限を付けて署名します。
+
+```bash
+wails3 task ios:ipa
+```

@@ -1,5 +1,5 @@
 {
-  "name": "nuggetvpn-docs",
+  "name": "kage-docs",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -39,6 +39,6 @@
     "typescript": "^7.0.2",
     "unified": "^11.0.5"
   },
-  "description": "User guides and developer reference for the NuggetVPN client",
+  "description": "User guides and developer reference for the Kage client",
   "license": "GPL-3.0-only"
 }

@@ -38,7 +38,7 @@ A source with no entries matches nothing. The graph also supports notes, and und
 | **IP / Networks** | IP addresses and CIDR blocks. |
 | **Domain pattern** | Domain regular expressions. |
 | **Ports** | A single port or range. |
-| **Traffic protocols** | Detected traffic such as HTTP, DNS, or TLS. |
+| **Traffic protocols** | Detected traffic such as TLS, HTTP, QUIC, BitTorrent. |
 | **Transport** | TCP or UDP. |
 | **Service / Country** | GeoSite or GeoIP categories and rule sets. |
 | **Rule list** | Sites or addresses from a downloadable list. |
@@ -54,7 +54,7 @@ For example, to send most traffic through the VPN but a particular app directly:
 2. Keep it above broader rules that might also match the app.
 3. Connect **Everything else** to **Through the VPN**.
 
-Use **Network connections** to inspect which rule caught a request. The rule hit indicator counts matching connections that are open now.
+When connected, accept the reload prompt before testing a routing change.
 
 ## A particular server or DNS resolver
 
@@ -62,8 +62,6 @@ Add **Specific server** to send a rule through another exit. If that server is l
 
 A domain rule can also choose its own resolver. See [DNS](/en/docs/guides/dns) before assigning one.
 
-## Core compatibility
+## Xray routing support [#core-compatibility]
 
-The built-in core supports the complete routing editor. Xray handles server traffic while the built-in core retains routing. With mihomo, detected-protocol rules and sing-box-format rule lists are skipped, and its own geo data is used. See [core differences](/en/docs/reference/cores).
-
-For presets, GeoIP/GeoSite data, sharing, and schedules, continue with [routing setups](/en/docs/guides/routing-setups).
+Xray can match detected TLS, HTTP, QUIC, and BitTorrent traffic. A non-inverted domain rule can use a custom DNS resolver. Review [routing setups](/en/docs/guides/routing-setups) for supported rule-list formats and schedules.

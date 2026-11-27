@@ -1,14 +1,14 @@
 ---
 title: "Сборка из исходного кода"
-description: "Настройте Wails, соберите встроенные ядра и упакуйте клиент."
+description: "Настройте Wails, соберите Kage со встроенным Xray и создайте пакет."
 ---
 
-NuggetVPN использует Go, Wails v3 и React 19. Каждый прокси-рантайм подключается к приложению как Go библиотека.
+Kage использует Go, Wails v3, React и встроенный Xray. Ревизия Xray закреплена в `go.mod`.
 
 ## Предварительные требования [#prerequisites]
 
-- Go 1.26 или новее.
-- Bun или Node.js для фронтенда.
+- Go 1.27 или новее.
+- Bun.
 - Wails CLI v3.0.0. Держите CLI, Go модуль и `@wailsio/runtime` согласованными.
 - Ниже перечислены инструменты сборки платформы.
 
@@ -25,8 +25,8 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 ## Клонируйте и запустите [#clone-and-run]
 
 ```bash
-git clone https://github.com/Rigby-Foundation/NuggetVPN.git
-cd NuggetVPN
+git clone https://github.com/Rigby-Foundation/Kage.git
+cd Kage
 make dev
 ```
 
@@ -45,29 +45,11 @@ cd frontend
 bun run build
 ```
 
-## Требуются теги сборки [#build-tags-are-required]
-
-Используйте Make и задачи Wails из репозитория. `Taskfile.yml` определяет `SING_BOX_TAGS`, а `buildtags.go` делает отсутствие необходимых тегов ошибкой компиляции.
-
-| Тег | Функция |
-| --- | --- |
-| `with_utls` | Reality. |
-| `with_quic` | Hysteria, Hysteria2 и TUIC. |
-| `with_wireguard` | WireGuard. |
-| `with_clash_api` | Учет трафика в процессе; контроллер HTTP не открыт. |
-| `with_gvisor` | Устаревший стек gVisor для настроек, создаваемых вручную, которые это требуют. |
-
-Для ручной сборки Go получите теги с помощью Make:
-
-```bash
-go build -tags "$(make -s tags)" .
-```
-
 ## Пакеты для настольных компьютеров [#desktop-packages]
 
 | Команда | Вывод |
 | --- | --- |
-| `make dmg` | `bin/NuggetVPN.dmg` |
+| `make dmg` | `bin/Kage.dmg` |
 | `make dmg-universal` | Универсальный DMG для arm64 + amd64. |
 | `make linux-packages` | DEB, RPM и AppImage в `bin/`. |
 | `make package` на Windows | Исполняемый файл и установщик NSIS. |
@@ -86,8 +68,12 @@ wails3 task android:run:device
 
 ## Внесение изменений [#contributing-changes]
 
-Вызовы фронтенда проходят через `frontend/src/lib/backend.ts` к экспортированным методам под `internal/app/`. Добавьте запись в таблицу команд моста при добавлении метода на бэкенде; `bridge_test.go` проверяет, что обе стороны согласованы.
+Фронтенд обращается к службам в `internal/app/` через `frontend/src/lib/backend.ts`. Генерация конфигураций и тесты совместимости находятся в `internal/xrayconfig/`. Kage распространяется по [MPL-2.0](https://github.com/Rigby-Foundation/Kage/blob/main/LICENSE). См. [руководство для участников](https://github.com/Rigby-Foundation/Kage/blob/main/CONTRIBUTING.md).
 
-Для изменений сгенерированных конфигураций расширяйте `internal/sbconfig/build_test.go`. Эти тесты подают конфигурацию через настоящий парсер опций ядра и строят исходящие Reality. Также проверяйте измененные протоколы на настоящем сервере.
+## Сборка iOS [#ios-builds]
 
-Клиент лицензирован по [GPL-3.0](https://github.com/Rigby-Foundation/NuggetVPN/blob/main/LICENSE). См. [руководство по внесению вкладов](https://github.com/Rigby-Foundation/NuggetVPN/blob/main/CONTRIBUTING.md) в репозиторий.
+На macOS с Xcode соберите неподписанный IPA. Перед установкой подпишите его с правом Packet Tunnel.
+
+```bash
+wails3 task ios:ipa
+```

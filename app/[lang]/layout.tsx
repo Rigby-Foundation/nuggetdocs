@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   const t = getMessages(lang);
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-    title: { default: t.siteTitle, template: '%s · NuggetVPN' },
+    title: { default: t.siteTitle, template: '%s · Kage' },
     description: t.siteDescription,
-    applicationName: 'NuggetVPN Docs',
+    applicationName: 'Kage Docs',
     icons: { icon: '/icon.png' },
     alternates: { canonical: `/${lang}`, languages: Object.fromEntries(languages.map((l) => [languageTag(l), `/${l}`])) },
   };

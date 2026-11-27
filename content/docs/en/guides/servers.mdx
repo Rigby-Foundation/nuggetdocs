@@ -3,13 +3,11 @@ title: "Choose a server"
 description: "Use manual selection, automatic selection, favourites, and health checks."
 ---
 
-Choose a connection source first, then open **Servers** to see its servers. The list supports search, sorting, favourites, and selecting several entries.
+Open **Configs**, select a configuration, and use its server list. You can search, sort, mark favourites, and select multiple entries.
 
 ## Manual selection
 
-Pick a server to use it as the selected exit. While connected, check **Home** for the actual active server.
-
-Under **Settings → Behaviour**, **Try other servers if one fails** allows the app to move to another server in the subscription when the chosen one cannot start. Turn it off when a failed connection should stop with an error instead of falling back.
+Select a server to use as the exit. Kage can switch servers and configurations while connected. Check **Connection** for the active server. Under **Settings → Behaviour → Try other servers if one fails** lets Kage try another server in the subscription if the selected one cannot start.
 
 ## Automatic selection
 
@@ -21,12 +19,10 @@ Enable **Settings → Behaviour → Switch to the fastest server** to keep measu
 A server with a good ping is a candidate, not confirmation of an active tunnel. The connected state and actual server name come from the running core.
 </Callout>
 
-## When a server needs another core
+## Unsupported servers [#when-a-server-needs-another-core]
 
-An unsupported server is marked with the reason supplied by the selected core. Switch under **Settings → Core**, using the [compatibility table](/en/docs/reference/cores) to choose.
-
-For example, official sing-box does not handle XHTTP; use the built-in core or Xray for those servers. The `rigby://` protocol is not implemented by the embedded cores.
+Check the reason shown by Kage, then compare the server’s protocol and transport with [Xray compatibility](/en/docs/reference/cores). Ask your provider for a supported configuration if needed.
 
 ## A single configuration with no server list
 
-Some full configurations appear as one profile. They do not expose a separately selectable collection of servers in **Servers**. Use the configuration as supplied, or ask your provider for a subscription with individual server links.
+Some full configurations appear as one profile. They do not expose a separately selectable collection of servers in **Profiles**. Use the configuration as supplied, or ask your provider for a subscription with individual server links.

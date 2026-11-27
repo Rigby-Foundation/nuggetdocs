@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { direction, isLanguage, languages, languageTag } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { providerTranslations } from '@/lib/translations';
+import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/onest';
-import '@fontsource-variable/unbounded';
 import '@fontsource-variable/vazirmatn';
 import '../global.css';
 

@@ -10,8 +10,8 @@ export async function GET() {
   return generateOGImage({
     title: 'Kage',
     site: 'Rigby Foundation',
-    primaryColor: '#f2b44e',
-    primaryTextColor: '#24190a',
+    primaryColor: '#615fff',
+    primaryTextColor: '#899aff',
     icon: <img src={`data:image/svg+xml;base64,${logo.toString('base64')}`} alt="" width={64} height={64} />,
   });
 }

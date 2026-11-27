@@ -6,7 +6,12 @@ export function baseOptions(lang: Language): BaseLayoutProps {
   const t = getMessages(lang);
   return {
     nav: {
-      title: <span className="brand"><img src="/kage.svg" alt="" width="31" height="31" /><span>Kage<span className="brand-dot">.</span></span><span className="brand-docs">{t.docs}</span></span>,
+      title: (
+        <span className="brand">
+          <img className="brand-wordmark" src="/kage-wordmark.svg" alt="Kage" width="141" height="32" />
+          <span className="brand-docs">{t.docs}</span>
+        </span>
+      ),
       url: localize(lang),
     },
     links: [
